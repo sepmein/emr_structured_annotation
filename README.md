@@ -31,6 +31,8 @@
 
 按错分继续改进：[逐项错误清单、实体候选与检验原文绑定、病例对照及实际重载](documentation/model_training/error-driven-improvement.md)。本批开发实体F1为82.55%，病例四分类未达到80%—85%目标，独立新批次验收仍待进行。
 
+长病历能力对照：[mmBERT 384与8192 token配对重训](documentation/model_training/mmbert-long-context.md)，沿用冻结患者划分，比较实际长窗训练、属性/关系、病例分类及推理耗时。
+
 ### —— 基于 Label Studio 的电子病历信息抽取数据集构建体系
 
 ---

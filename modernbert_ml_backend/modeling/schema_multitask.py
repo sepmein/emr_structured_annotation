@@ -134,8 +134,14 @@ class SchemaMultitaskModel(nn.Module):
             if width > length:
                 logits.append(hidden.new_full((b, length, n), -1e4))
                 continue
-            shifted = F.pad(ends[:, width - 1:], (0, 0, 0, 0, 0, width - 1)) if width > 1 else ends
-            value=(starts * shifted).sum(-1) / math.sqrt(self.rank) + self.span_bias
+            # Pad scalar scores, not the much larger [B,L,labels,rank]
+            # endpoint tensor. Slices share storage during backward, which
+            # keeps the identical span head usable at the encoder's 8K limit.
+            size = length - width + 1
+            value = (starts[:, :size] * ends[:, width - 1:]).sum(-1) / math.sqrt(self.rank)
+            if width > 1:
+                value = F.pad(value, (0, 0, 0, width - 1))
+            value = value + self.span_bias
             if self.boundary_refinement:value=value+self.width_bias[width-1]
             logits.append(value)
         return torch.stack(logits, dim=2)

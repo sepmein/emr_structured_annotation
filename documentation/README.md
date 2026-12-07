@@ -10,11 +10,23 @@
 
 进一步改进见[mmBERT优化与小模型分类对照](model_training/mmbert-optimization.md)，属性头、全检测特征缺口及文献建议见[Laya架构分析](model_training/laya-architecture-analysis.md)。
 
+Laya 技术路线的最新核查见[2026-10-18 可行性调研](model_training/laya-feasibility.md)：更新已试查询头的负结果、公开模型局限和候选语义属性判别的对照方案。
+
 当前执行目标已补充为[逐项错分原因分析与模型改进](model_training/error-driven-improvement.md)，保留性能验收目标、人工参考和真实患者评估边界。
+
+长病历训练对照见[mmBERT 384与8192 token配对重训](model_training/mmbert-long-context.md)：原生长上下文、实际反向预检、同权重短/长窗重训、病例头与属性/关系分项比较。
 
 人工审查后质量统计见[双标一致性与裁决符合度](double_annotation_adjudication/human-review-statistics.md)：分别报告双人相互一致、各人与参考相符以及可追溯的差异案例。
 
+人工复核结果两页汇报见[复核结果与主要修正](project_delivery/review-descriptive-presentation.md)：完成情况、最终分类、修改覆盖和一致病例改判；注明人工冻结来源与未独立专家签署状态。
+
 阶段成果汇报见[项目阶段汇报 PPT 维护入口](project_delivery/project-progress-presentation.md)：由复核快照生成可编辑图表，区分已完成工作、实测结果与尚未达到的目标。
+
+双标导出耗时、病历长度及当前组合模型速度见[标注记录耗时与模型速度](model_evaluation/annotation-time-model-speed.md)：去重、lead_time版本核对、逐例关系、完整原文预热计时及复现图表，保留人工工时与服务容量边界。
+
+系统性版本成效报告见[模型训练成效报告](model_evaluation/training-effectiveness-report.md)：固定参考对照、49类实体、属性/关系/病例分项、患者组波动及本机速度，保留独立验收和人工节时的证据缺口。
+
+原始试标内容描述与两页图表见[标注结果描述性分析PPT](project_delivery/annotation-descriptive-presentation.md)：病历和标注总计、实体分类及标签次数、9属性填写次数和关键取值分布，原始双标分别计数。
 
 ## 按工作流程查找
 

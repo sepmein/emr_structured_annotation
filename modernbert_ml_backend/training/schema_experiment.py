@@ -22,6 +22,7 @@ from emr_annotation.training_data.schema_multitask import sha256, write_json, re
 from emr_annotation.evaluation.ner_re import relation_keys
 from emr_annotation.evaluation.entity_predictions import build_report, normalize_records, entity_metrics
 from emr_annotation.training_data.span_alignment import align_entity,suppress_redundant_spans
+from emr_annotation.training_data.sample_weights import component_scales, balanced_case_weights
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -85,7 +86,7 @@ def make_windows(rows, tokenizer, schema, length, stride, width, refine_boundari
             windows.append({'input_ids': input_ids, 'offsets': offsets, 'spans': spans,
                             'attributes': attributes, 'ner_supervised': safe_ner,
                             'case_target': case_options.index(case) if case in case_options else -100,
-                            'case_weight': 1 / count, 'task_id': row['task_id'],
+                            'case_weight': 1 / count, 'document_windows': count, 'task_id': row['task_id'],
                             'sample_weight':row.get('sample_weight',1.),
                             'synthetic':row.get('synthetic',False),'boundary_targets':boundary_targets,'ignored_regions':ignored_regions,
                             'pairs': pairs, 'pair_targets': pair_targets})
@@ -112,6 +113,7 @@ def training_loss(model, hidden, logits, batch):
     n = len(model.schema['labels'])
     for i, window in enumerate(batch):
         sample_losses=[]
+        case_objective=None
         length = len(window['input_ids'])
         local = logits[i, :length]
         if window['ner_supervised']:
@@ -147,12 +149,22 @@ def training_loss(model, hidden, logits, batch):
                 sample_losses.append(.25*F.cross_entropy(head(representations),torch.tensor([v[side] for v in window['boundary_targets']],device=hidden.device),weight=weights))
         if window['case_target'] != -100:
             case_logits = model.case_head(hidden[i, :1])
-            sample_losses.append(getattr(model,'case_loss_weight',.5) * window['case_weight'] * F.cross_entropy(case_logits,
-                          torch.tensor([window['case_target']], device=hidden.device)))
+            case_objective=F.cross_entropy(case_logits,torch.tensor([window['case_target']], device=hidden.device))
+            # Each window has one target, so weighted CE with reduction='mean'
+            # would cancel the class weight. Apply it to the scalar loss instead.
+            class_weights=getattr(model,'case_class_weights',None)
+            if class_weights is not None:
+                case_objective=case_objective*class_weights[window['case_target']]
+            case_objective=getattr(model,'case_loss_weight',.5)*window['case_weight']*case_objective
         if window['pairs']:
             rel = model.relation_logits(hidden[i], representations, window['pairs'], window['spans'])
             sample_losses.append(getattr(model,'relation_loss_weight',.5) * F.cross_entropy(rel, torch.tensor(window['pair_targets'], device=hidden.device)))
-        losses.append(sum(sample_losses)*window.get('sample_weight',1.) if sample_losses else logits[i].sum()*0)
+        non_case=sum(sample_losses) if sample_losses else logits[i].sum()*0
+        if getattr(model,'normalize_document_loss',False):
+            scale,_=component_scales(window['document_windows'],True)
+            non_case=non_case*scale
+        objective=non_case+(case_objective if case_objective is not None else 0)
+        losses.append(objective*window.get('sample_weight',1.)*getattr(model,'document_loss_scale',1.))
     return sum(losses) / len(batch) if losses else logits.sum() * 0
 
 
@@ -179,11 +191,15 @@ def predict(model, rows, tokenizer, args, device, gold_attributes=False):
                 cases.append(model.case_head(hidden[:, 0]).float().squeeze(0))
                 if getattr(model, 'include_document_embedding', False):
                     document_embeddings.append(hidden[0,0].float())
-                scores = model.span_logits(hidden).sigmoid()[0]
-                if gold_attributes:
+                if getattr(model,'case_only_prediction',False):
+                    if gold_attributes:
+                        raise ValueError('Case-only inference cannot use gold entity conditioning')
+                    spans,probabilities=[],[]
+                elif gold_attributes:
                     spans = window['spans']
                     probabilities = [1.] * len(spans)
                 else:
+                    scores = model.span_logits(hidden).sigmoid()[0]
                     candidates = (scores >= args.threshold).nonzero().tolist()
                     spans, probabilities = [], []
                     for begin, w, label in candidates:
@@ -386,6 +402,11 @@ def run(args, data_dir):
     write_json(out / 'experiment_receipt.json', receipt)
     try:
         tokenizer = AutoTokenizer.from_pretrained(args.base_model, local_files_only=True)
+        base_config = read(args.base_model / 'config.json')
+        context_limit = base_config.get('max_position_embeddings', tokenizer.model_max_length)
+        if not 8 <= args.max_length <= context_limit or not 0 <= args.stride < args.max_length - tokenizer.num_special_tokens_to_add(False):
+            raise ValueError(f'Invalid window settings for encoder context limit {context_limit}')
+        receipt['encoder_context_limit'] = context_limit
         datasets, audits = {}, {}
         for name, split in rows.items():
             datasets[name], audits[name] = make_windows(split, tokenizer, schema, args.max_length, args.stride, args.max_span_width,refine)
@@ -394,18 +415,35 @@ def run(args, data_dir):
         if getattr(args,'initial_checkpoint',None):
             oldcfg=read(args.initial_checkpoint/'model_config.json')
             if oldcfg['schema']!=schema or Path(oldcfg['base_model_path']).resolve()!=args.base_model.resolve():raise ValueError('Warm start schema/base mismatch')
-            previous=SchemaMultitaskModel(args.base_model,schema,oldcfg['max_span_width'],boundary_refinement=oldcfg.get('boundary_refinement',False)).to(device)
-            load_schema_checkpoint(previous,args.initial_checkpoint/'best_weights.pt',device,args.base_model)
-            missing,unexpected=model.load_state_dict(previous.state_dict(),strict=False)
-            if unexpected or any(not (k=='width_bias' or k.startswith('boundary_heads.')) for k in missing):raise ValueError('Unexpected warm-start missing keys')
-            receipt['warm_start_sha256']=sha256(args.initial_checkpoint/'best_weights.pt');del previous
+            if oldcfg['max_span_width'] == args.max_span_width and oldcfg.get('boundary_refinement',False) == refine:
+                load_schema_checkpoint(model,args.initial_checkpoint/'best_weights.pt',device,args.base_model)
+            else:
+                previous=SchemaMultitaskModel(args.base_model,schema,oldcfg['max_span_width'],boundary_refinement=oldcfg.get('boundary_refinement',False)).to(device)
+                load_schema_checkpoint(previous,args.initial_checkpoint/'best_weights.pt',device,args.base_model)
+                missing,unexpected=model.load_state_dict(previous.state_dict(),strict=False)
+                if unexpected or any(not (k=='width_bias' or k.startswith('boundary_heads.')) for k in missing):raise ValueError('Unexpected warm-start missing keys')
+                del previous
+            receipt['warm_start_sha256']=sha256(args.initial_checkpoint/'best_weights.pt')
         model.negative_weight=getattr(args,'negative_weight',1.)
+        model.normalize_document_loss=bool(getattr(args,'normalize_document_loss',False))
+        model.document_loss_scale=len(datasets['train'])/len(rows['train']) if model.normalize_document_loss else 1.
+        receipt['document_loss_normalization']=dict(enabled=model.normalize_document_loss,
+            window_average_to_document_mean_scale=model.document_loss_scale,
+            policy='Entity/attribute/boundary/relation losses divided by number of document windows; case loss already divided once. Global W/N preserves expected document-mean scale.')
+        if getattr(args,'balanced_case',False):
+            counts,weights=balanced_case_weights(rows['train'],schema['fields']['case_decision']['options'])
+            model.case_class_weights=torch.tensor(weights,dtype=torch.float32,device=device)
+            receipt['balanced_case']=dict(weighted_document_counts=counts,class_weights=weights,
+                source='Training case labels and document weights only; inverse frequency clipped to 0.5..3, applied once to each single-target CE')
         relation_types = sorted({r['type'] for row in rows['train'] for r in row['relations']})
         model.relation_supported_types = relation_types
         model.relation_has_negative_supervision = any(r.get('relations_complete') for r in rows['train'])
         receipt['relation_supported_types'] = relation_types
         # Keep the last-four-layer policy across base encoder architectures.
         receipt['encoder_training'] = unfreeze_encoder_tail(model.encoder,getattr(args,'encoder_layers',4))
+        if getattr(args, 'gradient_checkpointing', False):
+            model.encoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={'use_reentrant': False})
+        receipt['gradient_checkpointing'] = bool(getattr(args, 'gradient_checkpointing', False))
         receipt['encoder_model_type'] = model.encoder.config.model_type
         receipt['attention_implementation'] = model.encoder.config._attn_implementation
         if tokenizer.pad_token_id != 0:
@@ -434,7 +472,11 @@ def run(args, data_dir):
         optimizer = torch.optim.AdamW([{'params':encoder_params,'lr':getattr(args,'encoder_lr',2e-5)}, {'params':head_params,'lr':getattr(args,'head_lr',5e-4)}], weight_decay=.01)
         loader = DataLoader(datasets['train'], batch_size=args.batch_size, shuffle=True,
                             collate_fn=lambda b: collate(b, device), generator=torch.Generator().manual_seed(args.seed))
-        best_score, stale = -1, 0
+        best_score, best_case_score, stale = -1, -1, 0
+        independent_case=bool(getattr(args,'independent_case_checkpoint',False))
+        case_dir=out/'best_case'
+        if independent_case:
+            case_dir.mkdir()
         accumulation=getattr(args,'accumulation',1)
         if accumulation<1:raise ValueError('accumulation must be positive')
         total_steps=math.ceil(len(loader)/accumulation)*args.epochs
@@ -445,12 +487,14 @@ def run(args, data_dir):
             return max(.1,.5*(1+math.cos(math.pi*(step-warmup)/max(1,total_steps-warmup))))
         scheduler=torch.optim.lr_scheduler.LambdaLR(optimizer,schedule) if use_schedule else None
         train_start = time.perf_counter()
-        for epoch in range(1, args.epochs + 1):
+        if device.type == 'cuda':
+            torch.cuda.reset_peak_memory_stats()
+        for epoch in range(0 if independent_case else 1, args.epochs + 1):
             model.train()
             losses = []
             started = time.perf_counter()
             optimizer.zero_grad(set_to_none=True)
-            for step, (ids, mask, batch) in enumerate(loader):
+            for step, (ids, mask, batch) in enumerate(loader if epoch else []):
                 with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == 'cuda'):
                     hidden = model.encode(ids, mask)
                     logits = model.span_logits(hidden)
@@ -475,12 +519,13 @@ def run(args, data_dir):
                 selected=measures['entities']['runs']['before']['overall']['micro']['f1'] if getattr(args,'selection_metric','joint')=='ner' else selection_score(measures)
                 candidates.append((selected,threshold,measures,filtered))
             score,selected_threshold,metrics,selected_predictions=max(candidates,key=lambda x:x[0])
-            history = {'epoch':epoch,'loss':sum(losses)/len(losses),'selection_score':score,
+            history = {'epoch':epoch,'loss':sum(losses)/len(losses) if losses else None,'selection_score':score,
                        'seconds':time.perf_counter()-started,'metrics':metrics,'entity_threshold':selected_threshold,
                        'threshold_scores':[{ 'threshold':t,'selection':s} for s,t,_,_ in candidates]}
             with (out / 'validation_history.jsonl').open('a',encoding='utf-8') as handle:
                 handle.write(json.dumps(history,ensure_ascii=False)+'\n')
-            print('EPOCH',epoch,'loss',round(history['loss'],4),'score',round(score,4),'seconds',round(history['seconds'],1),flush=True)
+            print('EPOCH',epoch,'loss',round(history['loss'],4) if losses else 'initial','score',round(score,4),'seconds',round(history['seconds'],1),flush=True)
+            improved=False
             if score > best_score + .001:
                 best_score, stale = score, 0
                 save_schema_checkpoint(model, out / 'best_weights.pt', compact_hashes)
@@ -490,11 +535,21 @@ def run(args, data_dir):
                 write_json(out/'validation_predictions.json',selected_predictions)
                 write_json(out/'validation_metrics.json',metrics)
                 write_json(out / 'experiment_receipt.json', receipt)
-            else:
-                stale += 1
+                improved=True
+            case_score=metrics['case']['macro_f1_supported']
+            if independent_case and case_score>best_case_score+.001:
+                best_case_score=case_score
+                receipt.update(best_case_epoch=epoch,best_case_validation_score=case_score,case_entity_threshold=selected_threshold)
+                save_schema_checkpoint(model,case_dir/'best_weights.pt',compact_hashes)
+                write_json(case_dir/'validation_predictions.json',selected_predictions)
+                write_json(case_dir/'validation_metrics.json',metrics)
+                write_json(out/'experiment_receipt.json',receipt)
+                improved=True
+            stale=0 if improved else stale+1
             if stale >= args.patience:
                 break
         receipt['training_seconds'] = time.perf_counter() - train_start
+        receipt['peak_gpu_allocated_bytes'] = torch.cuda.max_memory_allocated() if device.type == 'cuda' else None
         del optimizer, model
         if device.type == 'cuda':
             torch.cuda.empty_cache()
@@ -510,6 +565,15 @@ def run(args, data_dir):
                     'threshold':receipt['selected_entity_threshold'],'max_length':args.max_length,'stride':args.stride,
                     'boundary_refinement':refine,'span_suppression_overlap':getattr(args,'span_suppression_overlap',0.)})
         tokenizer.save_pretrained(out / 'tokenizer')
+        if independent_case:
+            case_cfg=read(out/'model_config.json')
+            case_cfg.update(threshold=receipt['case_entity_threshold'],checkpoint_selection='Direct case four-class validation macro F1; test not used',
+                            best_case_epoch=receipt['best_case_epoch'],validation_macro_f1=best_case_score)
+            write_json(case_dir/'model_config.json',case_cfg)
+            tokenizer.save_pretrained(case_dir/'tokenizer')
+            case_model=SchemaMultitaskModel(args.base_model,schema,args.max_span_width,boundary_refinement=refine).to(device)
+            receipt['case_checkpoint_reload']=load_schema_checkpoint(case_model,case_dir/'best_weights.pt',device,args.base_model)
+            del case_model
         args.threshold=receipt['selected_entity_threshold']
         if 'test' not in rows:
             receipt.update(status='completed_validation_only',finished_at=datetime.now().astimezone().isoformat(),checkpoint_reloaded=True,all_checkpoint_tensors_finite=True,
