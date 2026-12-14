@@ -1,6 +1,18 @@
-
 # Stable bytes for fictional demo provenance across Git checkouts.
 tests/fixtures/label_studio_demo_export.json text eol=lf
 tests/fixtures/label_studio_demo_selection.json text eol=lf
 label_studio/pneumonia_config.xml text eol=lf
 label_studio/pneumonia_config.global-single.xml text eol=lf
+output/second_batch_20261201/training/full_fusion_002/best_weights.pt filter=lfs diff=lfs merge=lfs -text
+output/second_batch_20261201/training/full_fusion_002/best_case/best_weights.pt filter=lfs diff=lfs merge=lfs -text
+output/second_batch_20261201/training/full_adapter_002/fusion.pt filter=lfs diff=lfs merge=lfs -text
+output/schema_training_trial_20261011_v001/training/run_normalized_context_001_extractor_8192/best_weights.pt filter=lfs diff=lfs merge=lfs -text
+output/second_batch_20261201/training/full_fusion_002/** -text
+output/second_batch_20261201/training/full_adapter_002/** -text
+output/schema_training_trial_20261011_v001/training/run_normalized_context_001_extractor_8192/** -text
+output/second_batch_20261201/data_preparation/full_fusion_001/** -text
+output/second_batch_20261201/evaluation/full_fusion_002/** -text
+output/second_batch_20261201/training_data/full_fusion_002/** -text
+output/second_batch_20261201/training/full_fusion_002/**/tokenizer.json -diff
+output/schema_training_trial_20261011_v001/training/run_normalized_context_001_extractor_8192/**/tokenizer.json -diff
+output/second_batch_20261201/data_preparation/full_fusion_001/*.log -diff

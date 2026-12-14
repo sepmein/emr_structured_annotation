@@ -1,0 +1,40 @@
+{
+  "stage": "training_data",
+  "run_id": "full_fusion_002",
+  "inputs": {
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training\\merged_001\\experiment_receipt.json": "7b08ce28f1e8d526a00a18af4549ffdd8d668316a27a3015770274a52837faa9",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training\\reviewed_2200_001\\experiment_receipt.json": "1c427f0eb45d35d7043113a1f61007938d019e78c0b4a4186ea5abe3b178866a",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\merged_001\\schema.json": "b31e8f83c5e33fcd3e824df6bafda15b32b4b0e8e39d8b84a12049bb4c299f22",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\reviewed_2200_001\\schema.json": "b31e8f83c5e33fcd3e824df6bafda15b32b4b0e8e39d8b84a12049bb4c299f22",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\data_preparation\\run_20261201_pneumonia_001\\retained_2200.json": "1ef9aced530713fecbd9545afaafec55b3769a8af9b7c6d87528225be7c56b86",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\data_preparation\\run_20261201_pneumonia_001\\excluded_745.zip": "5aba3954a382517e280b6099f3d7b5356e367b7496678cecbf7c951f929a879a",
+    "E:\\emr_structured_annotation\\output\\emr_data_1_20261008\\_parsed_records.json": "543d6aa8f3d728e1c754c7f6c59c316da1bfff1c553d97d50ad910e0fd265570",
+    "E:\\emr_structured_annotation\\output\\emr_data_1_20261008\\label_studio_all_valid_327.json": "f0a889ef7221e0acdddcf85d6bee80642b49c9a059008146d88fc0f3815d12c2",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\merged_001\\train.json": "992aa7f7f6dc50327daa2ff3ab30044873a3daef6fe8ee1b089dd19198350b4c",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\merged_001\\human_validation.json": "98d954186c4208a58eaa5a5e1ead596bbdb9acdfc3c03f04e8b5fd27035e65cc",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\merged_001\\human_test.json": "57fc908bac6f4171e6c015fe4728f1690e7b5f9df3330ed2e8ecd163de7a4f3b",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\reviewed_2200_001\\train.json": "205aa3f05f8d2944c0c7c0e8d505a100ad0b044e0910bc543d368b1f1a2ca66e",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\reviewed_2200_001\\validation.json": "d6a7cfaceb46eed777846bd41b7004438b63be77dff3f8cc40595ad4d09d44bb",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\reviewed_2200_001\\test.json": "20ba567e9c36aa0ede4e97ff7a971dba3e045a0f0d4bf60707acd2cf8d5f46c9",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\reviewed_2200_001\\label_config.xml": "b9d8da04212c1b54a9eb95dbac2a1a0b019612c89902788ac073997483509b72",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\data_preparation\\full_fusion_001\\freeze.py": "de8bef4495766d9adabcaa2f00bf3614ae65e6f9f71e1f9286b30f94197cbb5c"
+  },
+  "removed_gpt": [
+    "pgpt_tT1999_a1",
+    "pgpt_tT0434_a1",
+    "pgpt_tT1946_a1",
+    "pgpt_tT1945_a1"
+  ],
+  "commit": "ea3b1278bfe0ef56239318cee78f116ce57da56c",
+  "dirty": " M emr_annotation/training_data/schema_multitask.py\n M modernbert_ml_backend/training/schema_experiment.py\n?? documentation/model_training/screened-case-adapter.md\n?? \"documentation/\\345\\233\\275\\345\\256\\266\\347\\226\\276\\346\\216\\247\\345\\261\\200\\347\\226\\276\\346\\216\\247\\351\\242\\206\\345\\237\\237\\342\\200\\234\\344\\272\\272\\345\\267\\245\\346\\231\\272\\350\\203\\275+\\342\\200\\235\\345\\267\\245\\344\\275\\234\\351\\242\\206\\345\\257\\274\\345\\260\\217\\347\\273\\204\\345\\212\\236\\345\\205\\254\\345\\256\\244\\345\\205\\263\\344\\272\\216\\345\\215\\260\\345\\217\\221\\343\\200\\212\\351\\246\\226\\346\\211\\271\\347\\226\\276\\346\\216\\247\\351\\242\\206\\345\\237\\237\\344\\272\\272\\345\\267\\245\\346\\231\\272\\350\\203\\275\\351\\253\\230\\350\\264\\250\\351\\207\\217\\346\\225\\260\\346\\215\\256\\351\\233\\206\\345\\210\\235\\346\\255\\245\\350\\257\\204\\344\\274\\260\\346\\226\\271\\346\\241\\210\\343\\200\\213\\347\\232\\204\\351\\200\\232\\347\\237\\245.pdf\"\n?? emr_annotation/training_data/gpt_predictions.py\n?? emr_annotation/training_data/merged_cases.py\n?? emr_annotation/training_data/screened_cases.py\n?? modernbert_ml_backend/modeling/case_adapter.py\n?? modernbert_ml_backend/train_gpt_predictions.py\n?? modernbert_ml_backend/train_screened_adapter.py\n?? modernbert_ml_backend/training/screened_adapter.py\n?? tests/test_gpt_predictions.py\n?? tests/test_merged_cases.py\n?? tests/test_screened_cases.py\n",
+  "policy": "Reviewed split plus merged human and screening rows. Human priority. Disjoint patient and normalized text. Weak classification only weight 0.35.",
+  "outputs": {
+    "human_test.json": "57fc908bac6f4171e6c015fe4728f1690e7b5f9df3330ed2e8ecd163de7a4f3b",
+    "human_validation.json": "98d954186c4208a58eaa5a5e1ead596bbdb9acdfc3c03f04e8b5fd27035e65cc",
+    "label_config.xml": "b9d8da04212c1b54a9eb95dbac2a1a0b019612c89902788ac073997483509b72",
+    "schema.json": "b31e8f83c5e33fcd3e824df6bafda15b32b4b0e8e39d8b84a12049bb4c299f22",
+    "test.json": "2b12ba3367de228fadd17e77da1a4e1d1d5df1698919b7f61da9c194d4b4eadb",
+    "train.json": "55e9d4e620cc74d68129569977b19e3f2829126519dd39d88bdd68e33b25654e",
+    "validation.json": "d6a7cfaceb46eed777846bd41b7004438b63be77dff3f8cc40595ad4d09d44bb"
+  }
+}

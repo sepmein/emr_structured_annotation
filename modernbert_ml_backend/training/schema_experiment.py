@@ -184,10 +184,18 @@ def predict(model, rows, tokenizer, args, device, gold_attributes=False):
         started = time.perf_counter()
         windows, _ = make_windows([row], tokenizer, model.schema, args.max_length, args.stride, args.max_span_width,getattr(model,'boundary_refinement',False))
         entities, cases, relations, document_embeddings = {}, [], {}, []
+        blocks = []
         for window in windows:
             ids, mask, _ = collate([window], device)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == 'cuda'):
                 hidden = model.encode(ids, mask)
+                if getattr(model, 'include_case_blocks', False):
+                    # Preserve local context for learned document pooling without retaining all tokens.
+                    content = hidden[0, 1:-1].float()
+                    if not content.numel():
+                        content = hidden[0, :1].float()
+                    blocks.append(torch.stack([hidden[0,0].float(), content.mean(0)] +
+                                              [part.mean(0) for part in content.split(128)]).cpu())
                 cases.append(model.case_head(hidden[:, 0]).float().squeeze(0))
                 if getattr(model, 'include_document_embedding', False):
                     document_embeddings.append(hidden[0,0].float())
@@ -269,6 +277,8 @@ def predict(model, rows, tokenizer, args, device, gold_attributes=False):
                            for (source,target,name),confidence in relations.items() if source in id_by_key and target in id_by_key]
         prediction = {'task_id': row['task_id'], 'text': text, 'entities': values, 'relations': relation_values,
                       'case_decision': model.schema['fields']['case_decision']['options'][int(torch.stack(cases).mean(0).argmax())]}
+        if blocks:
+            prediction['case_blocks'] = blocks
         if document_embeddings:
             prediction['document_embedding'] = torch.stack(document_embeddings).mean(0).cpu().tolist()
             prediction['text_case_probabilities'] = torch.stack(cases).mean(0).softmax(-1).cpu().tolist()
@@ -382,6 +392,10 @@ def run(args, data_dir):
     split_names=('train','validation') if getattr(args,'validation_only',False) else ('train','validation','test')
     rows = {name: read(data_dir / (name + '.json')) for name in split_names}
     for r in rows['train']:
+        if r.get('reference_status') == 'screening_weak_case':
+            if r['ner_supervised'] or r['entities'] or r['relations'] or not 0 < r['sample_weight'] < 1:
+                raise ValueError('Expected reduced-weight case-only supervision')
+            continue
         r['sample_weight']=getattr(args,'synthetic_weight',1.) if r.get('synthetic') else getattr(args,'real_weight',1.)
     refine=getattr(args,'boundary_refinement',False)
     thresholds=[float(x) for x in getattr(args,'validation_thresholds','').split(',') if x] or [args.threshold]
@@ -425,6 +439,7 @@ def run(args, data_dir):
                 del previous
             receipt['warm_start_sha256']=sha256(args.initial_checkpoint/'best_weights.pt')
         model.negative_weight=getattr(args,'negative_weight',1.)
+        model.case_loss_weight=getattr(args,'case_loss_weight',.5)
         model.normalize_document_loss=bool(getattr(args,'normalize_document_loss',False))
         model.document_loss_scale=len(datasets['train'])/len(rows['train']) if model.normalize_document_loss else 1.
         receipt['document_loss_normalization']=dict(enabled=model.normalize_document_loss,

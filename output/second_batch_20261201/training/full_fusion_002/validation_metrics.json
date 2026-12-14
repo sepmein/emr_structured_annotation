@@ -1,0 +1,1640 @@
+{
+  "entities": {
+    "protocol_version": 2,
+    "metric": "strict_character_span_and_entity_label",
+    "notes": [
+      "Inputs must use adjudicated reference entities and identical original text.",
+      "Patient separation, adjudication and model versions are not verified by this scorer.",
+      "Missing/failed predictions remain in the denominator and produce missed entities.",
+      "Labels with no reference examples have null recall/F1; false positives are retained.",
+      "Macro F1 averages only labels with reference examples; micro includes all false positives.",
+      "Mention presence measures label mentions, not clinical symptom existence or attributes.",
+      "Missing/failed negative cases count as errors in mention-presence accuracy."
+    ],
+    "label_groups": {
+      "symptons_labels": [
+        "发热",
+        "鼻翼煽动",
+        "呼吸衰竭",
+        "三凹征",
+        "喘鸣喘息",
+        "意识障碍",
+        "惊厥",
+        "拒食或喂养困难",
+        "脱水征",
+        "休克",
+        "器官衰竭",
+        "机械通气"
+      ],
+      "diagnosis_labels": [
+        "肺炎影像",
+        "肺炎诊断"
+      ],
+      "epidemics_labels": [
+        "周围聚集性发病现象",
+        "高风险职业史",
+        "可疑动物或动物制品接触史",
+        "可疑环境暴露史",
+        "境内外旅居史"
+      ],
+      "time_labels": [
+        "时间表达"
+      ],
+      "measure_entities": [
+        "体温",
+        "呼吸频率",
+        "静息状态指氧饱和度",
+        "动脉氧分压(PaO2)",
+        "吸氧浓度(FiO2)"
+      ],
+      "measure_labels": [
+        "数值",
+        "单位",
+        "比较符"
+      ],
+      "pathogen": [
+        "新冠病毒",
+        "流感病毒",
+        "呼吸道合胞病毒",
+        "腺病毒",
+        "人偏肺病毒",
+        "副流感病毒",
+        "普通冠状病毒",
+        "博卡病毒",
+        "鼻病毒",
+        "肠道病毒"
+      ],
+      "bacteria": [
+        "A族链球菌",
+        "百日咳鲍特菌",
+        "肺炎链球菌",
+        "流感嗜血杆菌",
+        "军团菌",
+        "肺炎克雷伯菌"
+      ],
+      "other_pathogen": [
+        "肺炎支原体",
+        "曲霉菌",
+        "隐球菌",
+        "鹦鹉热衣原体",
+        "肺炎衣原体"
+      ]
+    },
+    "runs": {
+      "before": {
+        "coverage": {
+          "reference_tasks": 330,
+          "successful_prediction_tasks": 330,
+          "missing_prediction_tasks": 0,
+          "failed_prediction_tasks": 0,
+          "missing_task_ids": [],
+          "failed_task_ids": [],
+          "duplicate_prediction_entities": 0
+        },
+        "overall": {
+          "micro": {
+            "tp": 13619,
+            "fp": 3113,
+            "fn": 2579,
+            "support": 16198,
+            "predicted": 16732,
+            "precision": 0.8139493186708104,
+            "recall": 0.8407828126929251,
+            "f1": 0.8271484968114181,
+            "status": "evaluated"
+          },
+          "macro_f1_supported_labels": 0.7696991026886177,
+          "supported_label_count": 47,
+          "configured_label_count": 49
+        },
+        "groups": {
+          "symptons_labels": {
+            "micro": {
+              "tp": 2510,
+              "fp": 200,
+              "fn": 285,
+              "support": 2795,
+              "predicted": 2710,
+              "precision": 0.9261992619926199,
+              "recall": 0.8980322003577818,
+              "f1": 0.9118982742960945,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.6813795846872983,
+            "supported_label_count": 11,
+            "configured_label_count": 12
+          },
+          "diagnosis_labels": {
+            "micro": {
+              "tp": 815,
+              "fp": 181,
+              "fn": 235,
+              "support": 1050,
+              "predicted": 996,
+              "precision": 0.8182730923694779,
+              "recall": 0.7761904761904762,
+              "f1": 0.7966764418377321,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.800962436256554,
+            "supported_label_count": 2,
+            "configured_label_count": 2
+          },
+          "epidemics_labels": {
+            "micro": {
+              "tp": 141,
+              "fp": 63,
+              "fn": 35,
+              "support": 176,
+              "predicted": 204,
+              "precision": 0.6911764705882353,
+              "recall": 0.8011363636363636,
+              "f1": 0.7421052631578947,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.47735744900996824,
+            "supported_label_count": 5,
+            "configured_label_count": 5
+          },
+          "time_labels": {
+            "micro": {
+              "tp": 2508,
+              "fp": 2107,
+              "fn": 1369,
+              "support": 3877,
+              "predicted": 4615,
+              "precision": 0.5434452871072589,
+              "recall": 0.6468919267474852,
+              "f1": 0.5906735751295337,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.5906735751295337,
+            "supported_label_count": 1,
+            "configured_label_count": 1
+          },
+          "measure_entities": {
+            "micro": {
+              "tp": 1524,
+              "fp": 141,
+              "fn": 99,
+              "support": 1623,
+              "predicted": 1665,
+              "precision": 0.9153153153153153,
+              "recall": 0.9390018484288355,
+              "f1": 0.927007299270073,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.7160350571308577,
+            "supported_label_count": 5,
+            "configured_label_count": 5
+          },
+          "measure_labels": {
+            "micro": {
+              "tp": 2558,
+              "fp": 218,
+              "fn": 302,
+              "support": 2860,
+              "predicted": 2776,
+              "precision": 0.9214697406340058,
+              "recall": 0.8944055944055944,
+              "f1": 0.907735982966643,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.701969727904276,
+            "supported_label_count": 3,
+            "configured_label_count": 3
+          },
+          "pathogen": {
+            "micro": {
+              "tp": 2455,
+              "fp": 179,
+              "fn": 215,
+              "support": 2670,
+              "predicted": 2634,
+              "precision": 0.9320425208807896,
+              "recall": 0.9194756554307116,
+              "f1": 0.9257164404223228,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.8792546011282709,
+            "supported_label_count": 10,
+            "configured_label_count": 10
+          },
+          "bacteria": {
+            "micro": {
+              "tp": 261,
+              "fp": 8,
+              "fn": 11,
+              "support": 272,
+              "predicted": 269,
+              "precision": 0.9702602230483272,
+              "recall": 0.9595588235294118,
+              "f1": 0.9648798521256932,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.9652722077854918,
+            "supported_label_count": 5,
+            "configured_label_count": 6
+          },
+          "other_pathogen": {
+            "micro": {
+              "tp": 847,
+              "fp": 16,
+              "fn": 28,
+              "support": 875,
+              "predicted": 863,
+              "precision": 0.981460023174971,
+              "recall": 0.968,
+              "f1": 0.9746835443037974,
+              "status": "evaluated"
+            },
+            "macro_f1_supported_labels": 0.9592610365069965,
+            "supported_label_count": 5,
+            "configured_label_count": 5
+          }
+        },
+        "per_label": {
+          "发热": {
+            "tp": 1524,
+            "fp": 39,
+            "fn": 35,
+            "support": 1559,
+            "predicted": 1563,
+            "precision": 0.9750479846449136,
+            "recall": 0.9775497113534317,
+            "f1": 0.9762972453555413,
+            "status": "evaluated"
+          },
+          "鼻翼煽动": {
+            "tp": 211,
+            "fp": 4,
+            "fn": 7,
+            "support": 218,
+            "predicted": 215,
+            "precision": 0.9813953488372092,
+            "recall": 0.9678899082568807,
+            "f1": 0.9745958429561201,
+            "status": "evaluated"
+          },
+          "呼吸衰竭": {
+            "tp": 11,
+            "fp": 5,
+            "fn": 11,
+            "support": 22,
+            "predicted": 16,
+            "precision": 0.6875,
+            "recall": 0.5,
+            "f1": 0.5789473684210527,
+            "status": "evaluated"
+          },
+          "三凹征": {
+            "tp": 170,
+            "fp": 5,
+            "fn": 1,
+            "support": 171,
+            "predicted": 175,
+            "precision": 0.9714285714285714,
+            "recall": 0.9941520467836257,
+            "f1": 0.9826589595375722,
+            "status": "evaluated"
+          },
+          "喘鸣喘息": {
+            "tp": 298,
+            "fp": 31,
+            "fn": 40,
+            "support": 338,
+            "predicted": 329,
+            "precision": 0.9057750759878419,
+            "recall": 0.8816568047337278,
+            "f1": 0.8935532233883059,
+            "status": "evaluated"
+          },
+          "意识障碍": {
+            "tp": 160,
+            "fp": 74,
+            "fn": 142,
+            "support": 302,
+            "predicted": 234,
+            "precision": 0.6837606837606838,
+            "recall": 0.5298013245033113,
+            "f1": 0.5970149253731343,
+            "status": "evaluated"
+          },
+          "惊厥": {
+            "tp": 99,
+            "fp": 4,
+            "fn": 12,
+            "support": 111,
+            "predicted": 103,
+            "precision": 0.9611650485436893,
+            "recall": 0.8918918918918919,
+            "f1": 0.9252336448598131,
+            "status": "evaluated"
+          },
+          "拒食或喂养困难": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 8,
+            "support": 9,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "f1": 0.2,
+            "status": "evaluated"
+          },
+          "脱水征": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "status": "no_reference_examples"
+          },
+          "休克": {
+            "tp": 2,
+            "fp": 5,
+            "fn": 2,
+            "support": 4,
+            "predicted": 7,
+            "precision": 0.2857142857142857,
+            "recall": 0.5,
+            "f1": 0.36363636363636365,
+            "status": "evaluated"
+          },
+          "器官衰竭": {
+            "tp": 8,
+            "fp": 29,
+            "fn": 10,
+            "support": 18,
+            "predicted": 37,
+            "precision": 0.21621621621621623,
+            "recall": 0.4444444444444444,
+            "f1": 0.2909090909090909,
+            "status": "evaluated"
+          },
+          "机械通气": {
+            "tp": 26,
+            "fp": 4,
+            "fn": 17,
+            "support": 43,
+            "predicted": 30,
+            "precision": 0.8666666666666667,
+            "recall": 0.6046511627906976,
+            "f1": 0.7123287671232876,
+            "status": "evaluated"
+          },
+          "肺炎影像": {
+            "tp": 380,
+            "fp": 119,
+            "fn": 192,
+            "support": 572,
+            "predicted": 499,
+            "precision": 0.7615230460921844,
+            "recall": 0.6643356643356644,
+            "f1": 0.7096171802054155,
+            "status": "evaluated"
+          },
+          "肺炎诊断": {
+            "tp": 435,
+            "fp": 62,
+            "fn": 43,
+            "support": 478,
+            "predicted": 497,
+            "precision": 0.8752515090543259,
+            "recall": 0.9100418410041841,
+            "f1": 0.8923076923076924,
+            "status": "evaluated"
+          },
+          "周围聚集性发病现象": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "support": 2,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0,
+            "status": "evaluated"
+          },
+          "高风险职业史": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "support": 3,
+            "predicted": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "status": "evaluated"
+          },
+          "可疑动物或动物制品接触史": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 3,
+            "support": 16,
+            "predicted": 13,
+            "precision": 1.0,
+            "recall": 0.8125,
+            "f1": 0.896551724137931,
+            "status": "evaluated"
+          },
+          "可疑环境暴露史": {
+            "tp": 92,
+            "fp": 50,
+            "fn": 12,
+            "support": 104,
+            "predicted": 142,
+            "precision": 0.647887323943662,
+            "recall": 0.8846153846153846,
+            "f1": 0.7479674796747967,
+            "status": "evaluated"
+          },
+          "境内外旅居史": {
+            "tp": 36,
+            "fp": 10,
+            "fn": 15,
+            "support": 51,
+            "predicted": 46,
+            "precision": 0.782608695652174,
+            "recall": 0.7058823529411765,
+            "f1": 0.7422680412371134,
+            "status": "evaluated"
+          },
+          "时间表达": {
+            "tp": 2508,
+            "fp": 2107,
+            "fn": 1369,
+            "support": 3877,
+            "predicted": 4615,
+            "precision": 0.5434452871072589,
+            "recall": 0.6468919267474852,
+            "f1": 0.5906735751295337,
+            "status": "evaluated"
+          },
+          "体温": {
+            "tp": 1062,
+            "fp": 52,
+            "fn": 26,
+            "support": 1088,
+            "predicted": 1114,
+            "precision": 0.9533213644524237,
+            "recall": 0.9761029411764706,
+            "f1": 0.9645776566757494,
+            "status": "evaluated"
+          },
+          "呼吸频率": {
+            "tp": 397,
+            "fp": 24,
+            "fn": 8,
+            "support": 405,
+            "predicted": 421,
+            "precision": 0.9429928741092637,
+            "recall": 0.980246913580247,
+            "f1": 0.9612590799031477,
+            "status": "evaluated"
+          },
+          "静息状态指氧饱和度": {
+            "tp": 36,
+            "fp": 54,
+            "fn": 22,
+            "support": 58,
+            "predicted": 90,
+            "precision": 0.4,
+            "recall": 0.6206896551724138,
+            "f1": 0.4864864864864865,
+            "status": "evaluated"
+          },
+          "动脉氧分压(PaO2)": {
+            "tp": 14,
+            "fp": 10,
+            "fn": 36,
+            "support": 50,
+            "predicted": 24,
+            "precision": 0.5833333333333334,
+            "recall": 0.28,
+            "f1": 0.3783783783783784,
+            "status": "evaluated"
+          },
+          "吸氧浓度(FiO2)": {
+            "tp": 15,
+            "fp": 1,
+            "fn": 7,
+            "support": 22,
+            "predicted": 16,
+            "precision": 0.9375,
+            "recall": 0.6818181818181818,
+            "f1": 0.7894736842105263,
+            "status": "evaluated"
+          },
+          "数值": {
+            "tp": 1283,
+            "fp": 102,
+            "fn": 164,
+            "support": 1447,
+            "predicted": 1385,
+            "precision": 0.9263537906137184,
+            "recall": 0.8866620594333103,
+            "f1": 0.9060734463276836,
+            "status": "evaluated"
+          },
+          "单位": {
+            "tp": 1272,
+            "fp": 109,
+            "fn": 130,
+            "support": 1402,
+            "predicted": 1381,
+            "precision": 0.9210716871832005,
+            "recall": 0.9072753209700428,
+            "f1": 0.9141214516708588,
+            "status": "evaluated"
+          },
+          "比较符": {
+            "tp": 3,
+            "fp": 7,
+            "fn": 8,
+            "support": 11,
+            "predicted": 10,
+            "precision": 0.3,
+            "recall": 0.2727272727272727,
+            "f1": 0.2857142857142857,
+            "status": "evaluated"
+          },
+          "新冠病毒": {
+            "tp": 230,
+            "fp": 19,
+            "fn": 12,
+            "support": 242,
+            "predicted": 249,
+            "precision": 0.9236947791164659,
+            "recall": 0.9504132231404959,
+            "f1": 0.9368635437881874,
+            "status": "evaluated"
+          },
+          "流感病毒": {
+            "tp": 1008,
+            "fp": 44,
+            "fn": 70,
+            "support": 1078,
+            "predicted": 1052,
+            "precision": 0.9581749049429658,
+            "recall": 0.935064935064935,
+            "f1": 0.9464788732394366,
+            "status": "evaluated"
+          },
+          "呼吸道合胞病毒": {
+            "tp": 413,
+            "fp": 8,
+            "fn": 26,
+            "support": 439,
+            "predicted": 421,
+            "precision": 0.9809976247030879,
+            "recall": 0.9407744874715261,
+            "f1": 0.9604651162790697,
+            "status": "evaluated"
+          },
+          "腺病毒": {
+            "tp": 323,
+            "fp": 23,
+            "fn": 24,
+            "support": 347,
+            "predicted": 346,
+            "precision": 0.9335260115606936,
+            "recall": 0.930835734870317,
+            "f1": 0.9321789321789322,
+            "status": "evaluated"
+          },
+          "人偏肺病毒": {
+            "tp": 57,
+            "fp": 0,
+            "fn": 2,
+            "support": 59,
+            "predicted": 57,
+            "precision": 1.0,
+            "recall": 0.9661016949152542,
+            "f1": 0.9827586206896551,
+            "status": "evaluated"
+          },
+          "副流感病毒": {
+            "tp": 152,
+            "fp": 34,
+            "fn": 44,
+            "support": 196,
+            "predicted": 186,
+            "precision": 0.8172043010752689,
+            "recall": 0.7755102040816326,
+            "f1": 0.7958115183246073,
+            "status": "evaluated"
+          },
+          "普通冠状病毒": {
+            "tp": 4,
+            "fp": 9,
+            "fn": 0,
+            "support": 4,
+            "predicted": 13,
+            "precision": 0.3076923076923077,
+            "recall": 1.0,
+            "f1": 0.47058823529411764,
+            "status": "evaluated"
+          },
+          "博卡病毒": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "support": 20,
+            "predicted": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "status": "evaluated"
+          },
+          "鼻病毒": {
+            "tp": 111,
+            "fp": 2,
+            "fn": 2,
+            "support": 113,
+            "predicted": 113,
+            "precision": 0.9823008849557522,
+            "recall": 0.9823008849557522,
+            "f1": 0.9823008849557522,
+            "status": "evaluated"
+          },
+          "肠道病毒": {
+            "tp": 137,
+            "fp": 40,
+            "fn": 35,
+            "support": 172,
+            "predicted": 177,
+            "precision": 0.7740112994350282,
+            "recall": 0.7965116279069767,
+            "f1": 0.7851002865329513,
+            "status": "evaluated"
+          },
+          "A族链球菌": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "predicted": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "status": "no_reference_examples"
+          },
+          "百日咳鲍特菌": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 0,
+            "support": 11,
+            "predicted": 12,
+            "precision": 0.9166666666666666,
+            "recall": 1.0,
+            "f1": 0.9565217391304348,
+            "status": "evaluated"
+          },
+          "肺炎链球菌": {
+            "tp": 56,
+            "fp": 1,
+            "fn": 1,
+            "support": 57,
+            "predicted": 57,
+            "precision": 0.9824561403508771,
+            "recall": 0.9824561403508771,
+            "f1": 0.9824561403508771,
+            "status": "evaluated"
+          },
+          "流感嗜血杆菌": {
+            "tp": 56,
+            "fp": 3,
+            "fn": 0,
+            "support": 56,
+            "predicted": 59,
+            "precision": 0.9491525423728814,
+            "recall": 1.0,
+            "f1": 0.9739130434782609,
+            "status": "evaluated"
+          },
+          "军团菌": {
+            "tp": 57,
+            "fp": 2,
+            "fn": 2,
+            "support": 59,
+            "predicted": 59,
+            "precision": 0.9661016949152542,
+            "recall": 0.9661016949152542,
+            "f1": 0.9661016949152542,
+            "status": "evaluated"
+          },
+          "肺炎克雷伯菌": {
+            "tp": 81,
+            "fp": 1,
+            "fn": 8,
+            "support": 89,
+            "predicted": 82,
+            "precision": 0.9878048780487805,
+            "recall": 0.9101123595505618,
+            "f1": 0.9473684210526315,
+            "status": "evaluated"
+          },
+          "肺炎支原体": {
+            "tp": 547,
+            "fp": 6,
+            "fn": 15,
+            "support": 562,
+            "predicted": 553,
+            "precision": 0.9891500904159132,
+            "recall": 0.9733096085409253,
+            "f1": 0.9811659192825112,
+            "status": "evaluated"
+          },
+          "曲霉菌": {
+            "tp": 46,
+            "fp": 7,
+            "fn": 13,
+            "support": 59,
+            "predicted": 53,
+            "precision": 0.8679245283018868,
+            "recall": 0.7796610169491526,
+            "f1": 0.8214285714285714,
+            "status": "evaluated"
+          },
+          "隐球菌": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "support": 16,
+            "predicted": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "status": "evaluated"
+          },
+          "鹦鹉热衣原体": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "support": 1,
+            "predicted": 1,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "status": "evaluated"
+          },
+          "肺炎衣原体": {
+            "tp": 237,
+            "fp": 3,
+            "fn": 0,
+            "support": 237,
+            "predicted": 240,
+            "precision": 0.9875,
+            "recall": 1.0,
+            "f1": 0.9937106918238994,
+            "status": "evaluated"
+          }
+        },
+        "label_mention_presence": {
+          "发热": {
+            "tp": 325,
+            "fp": 0,
+            "fn": 2,
+            "tn": 3,
+            "failed_negative": 0,
+            "reference_positive_tasks": 327,
+            "total_tasks": 330,
+            "accuracy": 0.9939393939393939,
+            "precision": 1.0,
+            "recall": 0.9938837920489296
+          },
+          "鼻翼煽动": {
+            "tp": 91,
+            "fp": 1,
+            "fn": 0,
+            "tn": 238,
+            "failed_negative": 0,
+            "reference_positive_tasks": 91,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.9891304347826086,
+            "recall": 1.0
+          },
+          "呼吸衰竭": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 4,
+            "tn": 316,
+            "failed_negative": 0,
+            "reference_positive_tasks": 14,
+            "total_tasks": 330,
+            "accuracy": 0.9878787878787879,
+            "precision": 1.0,
+            "recall": 0.7142857142857143
+          },
+          "三凹征": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 1,
+            "tn": 289,
+            "failed_negative": 0,
+            "reference_positive_tasks": 41,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 1.0,
+            "recall": 0.975609756097561
+          },
+          "喘鸣喘息": {
+            "tp": 78,
+            "fp": 15,
+            "fn": 6,
+            "tn": 231,
+            "failed_negative": 0,
+            "reference_positive_tasks": 84,
+            "total_tasks": 330,
+            "accuracy": 0.9363636363636364,
+            "precision": 0.8387096774193549,
+            "recall": 0.9285714285714286
+          },
+          "意识障碍": {
+            "tp": 75,
+            "fp": 16,
+            "fn": 19,
+            "tn": 220,
+            "failed_negative": 0,
+            "reference_positive_tasks": 94,
+            "total_tasks": 330,
+            "accuracy": 0.8939393939393939,
+            "precision": 0.8241758241758241,
+            "recall": 0.7978723404255319
+          },
+          "惊厥": {
+            "tp": 53,
+            "fp": 0,
+            "fn": 3,
+            "tn": 274,
+            "failed_negative": 0,
+            "reference_positive_tasks": 56,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 1.0,
+            "recall": 0.9464285714285714
+          },
+          "拒食或喂养困难": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 3,
+            "tn": 326,
+            "failed_negative": 0,
+            "reference_positive_tasks": 4,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "脱水征": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 330,
+            "failed_negative": 0,
+            "reference_positive_tasks": 0,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": null,
+            "recall": null
+          },
+          "休克": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "tn": 325,
+            "failed_negative": 0,
+            "reference_positive_tasks": 4,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.8,
+            "recall": 1.0
+          },
+          "器官衰竭": {
+            "tp": 5,
+            "fp": 6,
+            "fn": 3,
+            "tn": 316,
+            "failed_negative": 0,
+            "reference_positive_tasks": 8,
+            "total_tasks": 330,
+            "accuracy": 0.9727272727272728,
+            "precision": 0.45454545454545453,
+            "recall": 0.625
+          },
+          "机械通气": {
+            "tp": 7,
+            "fp": 1,
+            "fn": 0,
+            "tn": 322,
+            "failed_negative": 0,
+            "reference_positive_tasks": 7,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.875,
+            "recall": 1.0
+          },
+          "肺炎影像": {
+            "tp": 186,
+            "fp": 10,
+            "fn": 16,
+            "tn": 118,
+            "failed_negative": 0,
+            "reference_positive_tasks": 202,
+            "total_tasks": 330,
+            "accuracy": 0.9212121212121213,
+            "precision": 0.9489795918367347,
+            "recall": 0.9207920792079208
+          },
+          "肺炎诊断": {
+            "tp": 176,
+            "fp": 19,
+            "fn": 3,
+            "tn": 132,
+            "failed_negative": 0,
+            "reference_positive_tasks": 179,
+            "total_tasks": 330,
+            "accuracy": 0.9333333333333333,
+            "precision": 0.9025641025641026,
+            "recall": 0.9832402234636871
+          },
+          "周围聚集性发病现象": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "tn": 328,
+            "failed_negative": 0,
+            "reference_positive_tasks": 2,
+            "total_tasks": 330,
+            "accuracy": 0.9939393939393939,
+            "precision": null,
+            "recall": 0.0
+          },
+          "高风险职业史": {
+            "tp": 0,
+            "fp": 3,
+            "fn": 3,
+            "tn": 324,
+            "failed_negative": 0,
+            "reference_positive_tasks": 3,
+            "total_tasks": 330,
+            "accuracy": 0.9818181818181818,
+            "precision": 0.0,
+            "recall": 0.0
+          },
+          "可疑动物或动物制品接触史": {
+            "tp": 9,
+            "fp": 0,
+            "fn": 3,
+            "tn": 318,
+            "failed_negative": 0,
+            "reference_positive_tasks": 12,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "可疑环境暴露史": {
+            "tp": 74,
+            "fp": 25,
+            "fn": 3,
+            "tn": 228,
+            "failed_negative": 0,
+            "reference_positive_tasks": 77,
+            "total_tasks": 330,
+            "accuracy": 0.9151515151515152,
+            "precision": 0.7474747474747475,
+            "recall": 0.961038961038961
+          },
+          "境内外旅居史": {
+            "tp": 38,
+            "fp": 7,
+            "fn": 10,
+            "tn": 275,
+            "failed_negative": 0,
+            "reference_positive_tasks": 48,
+            "total_tasks": 330,
+            "accuracy": 0.9484848484848485,
+            "precision": 0.8444444444444444,
+            "recall": 0.7916666666666666
+          },
+          "时间表达": {
+            "tp": 317,
+            "fp": 6,
+            "fn": 3,
+            "tn": 4,
+            "failed_negative": 0,
+            "reference_positive_tasks": 320,
+            "total_tasks": 330,
+            "accuracy": 0.9727272727272728,
+            "precision": 0.9814241486068112,
+            "recall": 0.990625
+          },
+          "体温": {
+            "tp": 272,
+            "fp": 3,
+            "fn": 3,
+            "tn": 52,
+            "failed_negative": 0,
+            "reference_positive_tasks": 275,
+            "total_tasks": 330,
+            "accuracy": 0.9818181818181818,
+            "precision": 0.9890909090909091,
+            "recall": 0.9890909090909091
+          },
+          "呼吸频率": {
+            "tp": 198,
+            "fp": 4,
+            "fn": 1,
+            "tn": 127,
+            "failed_negative": 0,
+            "reference_positive_tasks": 199,
+            "total_tasks": 330,
+            "accuracy": 0.9848484848484849,
+            "precision": 0.9801980198019802,
+            "recall": 0.9949748743718593
+          },
+          "静息状态指氧饱和度": {
+            "tp": 30,
+            "fp": 34,
+            "fn": 11,
+            "tn": 255,
+            "failed_negative": 0,
+            "reference_positive_tasks": 41,
+            "total_tasks": 330,
+            "accuracy": 0.8636363636363636,
+            "precision": 0.46875,
+            "recall": 0.7317073170731707
+          },
+          "动脉氧分压(PaO2)": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 11,
+            "tn": 302,
+            "failed_negative": 0,
+            "reference_positive_tasks": 21,
+            "total_tasks": 330,
+            "accuracy": 0.9454545454545454,
+            "precision": 0.5882352941176471,
+            "recall": 0.47619047619047616
+          },
+          "吸氧浓度(FiO2)": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "tn": 324,
+            "failed_negative": 0,
+            "reference_positive_tasks": 6,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 1.0,
+            "recall": 0.8333333333333334
+          },
+          "数值": {
+            "tp": 276,
+            "fp": 7,
+            "fn": 2,
+            "tn": 45,
+            "failed_negative": 0,
+            "reference_positive_tasks": 278,
+            "total_tasks": 330,
+            "accuracy": 0.9727272727272728,
+            "precision": 0.9752650176678446,
+            "recall": 0.9928057553956835
+          },
+          "单位": {
+            "tp": 271,
+            "fp": 7,
+            "fn": 3,
+            "tn": 49,
+            "failed_negative": 0,
+            "reference_positive_tasks": 274,
+            "total_tasks": 330,
+            "accuracy": 0.9696969696969697,
+            "precision": 0.9748201438848921,
+            "recall": 0.9890510948905109
+          },
+          "比较符": {
+            "tp": 3,
+            "fp": 7,
+            "fn": 5,
+            "tn": 315,
+            "failed_negative": 0,
+            "reference_positive_tasks": 8,
+            "total_tasks": 330,
+            "accuracy": 0.9636363636363636,
+            "precision": 0.3,
+            "recall": 0.375
+          },
+          "新冠病毒": {
+            "tp": 121,
+            "fp": 2,
+            "fn": 2,
+            "tn": 205,
+            "failed_negative": 0,
+            "reference_positive_tasks": 123,
+            "total_tasks": 330,
+            "accuracy": 0.9878787878787879,
+            "precision": 0.983739837398374,
+            "recall": 0.983739837398374
+          },
+          "流感病毒": {
+            "tp": 211,
+            "fp": 0,
+            "fn": 3,
+            "tn": 116,
+            "failed_negative": 0,
+            "reference_positive_tasks": 214,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 1.0,
+            "recall": 0.985981308411215
+          },
+          "呼吸道合胞病毒": {
+            "tp": 171,
+            "fp": 0,
+            "fn": 3,
+            "tn": 156,
+            "failed_negative": 0,
+            "reference_positive_tasks": 174,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 1.0,
+            "recall": 0.9827586206896551
+          },
+          "腺病毒": {
+            "tp": 160,
+            "fp": 0,
+            "fn": 0,
+            "tn": 170,
+            "failed_negative": 0,
+            "reference_positive_tasks": 160,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "人偏肺病毒": {
+            "tp": 47,
+            "fp": 0,
+            "fn": 0,
+            "tn": 283,
+            "failed_negative": 0,
+            "reference_positive_tasks": 47,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "副流感病毒": {
+            "tp": 84,
+            "fp": 0,
+            "fn": 2,
+            "tn": 244,
+            "failed_negative": 0,
+            "reference_positive_tasks": 86,
+            "total_tasks": 330,
+            "accuracy": 0.9939393939393939,
+            "precision": 1.0,
+            "recall": 0.9767441860465116
+          },
+          "普通冠状病毒": {
+            "tp": 3,
+            "fp": 8,
+            "fn": 0,
+            "tn": 319,
+            "failed_negative": 0,
+            "reference_positive_tasks": 3,
+            "total_tasks": 330,
+            "accuracy": 0.9757575757575757,
+            "precision": 0.2727272727272727,
+            "recall": 1.0
+          },
+          "博卡病毒": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "tn": 315,
+            "failed_negative": 0,
+            "reference_positive_tasks": 15,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "鼻病毒": {
+            "tp": 78,
+            "fp": 0,
+            "fn": 0,
+            "tn": 252,
+            "failed_negative": 0,
+            "reference_positive_tasks": 78,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "肠道病毒": {
+            "tp": 79,
+            "fp": 6,
+            "fn": 0,
+            "tn": 245,
+            "failed_negative": 0,
+            "reference_positive_tasks": 79,
+            "total_tasks": 330,
+            "accuracy": 0.9818181818181818,
+            "precision": 0.9294117647058824,
+            "recall": 1.0
+          },
+          "A族链球菌": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 330,
+            "failed_negative": 0,
+            "reference_positive_tasks": 0,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": null,
+            "recall": null
+          },
+          "百日咳鲍特菌": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 320,
+            "failed_negative": 0,
+            "reference_positive_tasks": 10,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "肺炎链球菌": {
+            "tp": 41,
+            "fp": 1,
+            "fn": 0,
+            "tn": 288,
+            "failed_negative": 0,
+            "reference_positive_tasks": 41,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.9761904761904762,
+            "recall": 1.0
+          },
+          "流感嗜血杆菌": {
+            "tp": 38,
+            "fp": 1,
+            "fn": 0,
+            "tn": 291,
+            "failed_negative": 0,
+            "reference_positive_tasks": 38,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.9743589743589743,
+            "recall": 1.0
+          },
+          "军团菌": {
+            "tp": 44,
+            "fp": 0,
+            "fn": 0,
+            "tn": 286,
+            "failed_negative": 0,
+            "reference_positive_tasks": 44,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "肺炎克雷伯菌": {
+            "tp": 46,
+            "fp": 1,
+            "fn": 0,
+            "tn": 283,
+            "failed_negative": 0,
+            "reference_positive_tasks": 46,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.9787234042553191,
+            "recall": 1.0
+          },
+          "肺炎支原体": {
+            "tp": 182,
+            "fp": 1,
+            "fn": 0,
+            "tn": 147,
+            "failed_negative": 0,
+            "reference_positive_tasks": 182,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.994535519125683,
+            "recall": 1.0
+          },
+          "曲霉菌": {
+            "tp": 43,
+            "fp": 1,
+            "fn": 2,
+            "tn": 284,
+            "failed_negative": 0,
+            "reference_positive_tasks": 45,
+            "total_tasks": 330,
+            "accuracy": 0.990909090909091,
+            "precision": 0.9772727272727273,
+            "recall": 0.9555555555555556
+          },
+          "隐球菌": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 320,
+            "failed_negative": 0,
+            "reference_positive_tasks": 10,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "鹦鹉热衣原体": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 329,
+            "failed_negative": 0,
+            "reference_positive_tasks": 1,
+            "total_tasks": 330,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "肺炎衣原体": {
+            "tp": 109,
+            "fp": 1,
+            "fn": 0,
+            "tn": 220,
+            "failed_negative": 0,
+            "reference_positive_tasks": 109,
+            "total_tasks": 330,
+            "accuracy": 0.996969696969697,
+            "precision": 0.990909090909091,
+            "recall": 1.0
+          }
+        }
+      }
+    },
+    "comparisons": {}
+  },
+  "ner_evaluated_views": 330,
+  "ner_excluded_invalid_views": 0,
+  "attributes": {
+    "finding_context": {
+      "support": 3978,
+      "correct": 3288,
+      "end_to_end_known_slot_accuracy": 0.8265460030165912,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "known_present": 2451,
+        "possible": 265,
+        "known_absent": 1211,
+        "unknown": 51
+      }
+    },
+    "temporality": {
+      "support": 3978,
+      "correct": 2693,
+      "end_to_end_known_slot_accuracy": 0.6769733534439417,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "current": 2858,
+        "historical": 1077,
+        "future": 25,
+        "unknown": 18
+      }
+    },
+    "clinical_course": {
+      "support": 113,
+      "correct": 49,
+      "end_to_end_known_slot_accuracy": 0.4336283185840708,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "resolved": 33,
+        "worsening": 21,
+        "improving": 59
+      }
+    },
+    "conditional": {
+      "support": 3802,
+      "correct": 3272,
+      "end_to_end_known_slot_accuracy": 0.8605996843766439,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "no": 3768,
+        "yes": 34
+      }
+    },
+    "hypothetical": {
+      "support": 3978,
+      "correct": 3411,
+      "end_to_end_known_slot_accuracy": 0.8574660633484162,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "no": 3943,
+        "yes": 35
+      }
+    },
+    "experiencer": {
+      "support": 3978,
+      "correct": 3433,
+      "end_to_end_known_slot_accuracy": 0.8629964806435395,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "patient": 3969,
+        "other": 5,
+        "family": 4
+      }
+    },
+    "test_result": {
+      "support": 3755,
+      "correct": 3111,
+      "end_to_end_known_slot_accuracy": 0.8284953395472703,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "unknown": 513,
+        "negative": 2960,
+        "positive": 282
+      }
+    },
+    "specimen_type": {
+      "support": 3731,
+      "correct": 3419,
+      "end_to_end_known_slot_accuracy": 0.9163763066202091,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "原文未说明": 3635,
+        "痰": 16,
+        "肺泡灌洗液": 3,
+        "血液(未说明采样间隔)": 29,
+        "尿": 11,
+        "口咽/鼻咽拭子": 37
+      }
+    },
+    "detection_method": {
+      "support": 3568,
+      "correct": 3134,
+      "end_to_end_known_slot_accuracy": 0.8783632286995515,
+      "gold_entity_correct": null,
+      "gold_entity_known_slot_accuracy": null,
+      "reference_options": {
+        "原文未说明": 376,
+        "核酸检测": 1446,
+        "抗体IgM": 1291,
+        "抗原快速检测": 365,
+        "抗体IgG": 61,
+        "培养": 18,
+        "抗体滴度/双份": 8,
+        "mNGS": 3
+      }
+    }
+  },
+  "case": {
+    "support": 330,
+    "accuracy": 0.6393939393939394,
+    "macro_f1_supported": 0.3401902912059493,
+    "per_class": {
+      "目标病例信号": {
+        "tp": 153,
+        "fp": 51,
+        "fn": 60,
+        "support": 213,
+        "predicted": 204,
+        "precision": 0.75,
+        "recall": 0.7183098591549296,
+        "f1": 0.7338129496402878,
+        "status": "evaluated"
+      },
+      "待专业复核": {
+        "tp": 57,
+        "fp": 56,
+        "fn": 51,
+        "support": 108,
+        "predicted": 113,
+        "precision": 0.504424778761062,
+        "recall": 0.5277777777777778,
+        "f1": 0.5158371040723982,
+        "status": "evaluated"
+      },
+      "非目标": {
+        "tp": 1,
+        "fp": 12,
+        "fn": 4,
+        "support": 5,
+        "predicted": 13,
+        "precision": 0.07692307692307693,
+        "recall": 0.2,
+        "f1": 0.1111111111111111,
+        "status": "evaluated"
+      },
+      "信息不足": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "support": 4,
+        "predicted": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "status": "evaluated"
+      }
+    },
+    "confusion": [
+      {
+        "reference": "目标病例信号",
+        "prediction": "目标病例信号",
+        "count": 153
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "待专业复核",
+        "count": 53
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "待专业复核",
+        "count": 57
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "目标病例信号",
+        "count": 46
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "非目标",
+        "count": 7
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "待专业复核",
+        "count": 1
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "非目标",
+        "count": 5
+      },
+      {
+        "reference": "非目标",
+        "prediction": "目标病例信号",
+        "count": 2
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "目标病例信号",
+        "count": 3
+      },
+      {
+        "reference": "非目标",
+        "prediction": "非目标",
+        "count": 1
+      },
+      {
+        "reference": "非目标",
+        "prediction": "待专业复核",
+        "count": 2
+      }
+    ]
+  },
+  "relations": {
+    "status": "positive_only_partial_supervision",
+    "known_positive_support": 7683,
+    "known_positive_hits": 5162,
+    "known_positive_recall": 0.6718729662892099,
+    "gold_entity_known_positive_hits": null,
+    "gold_entity_known_positive_recall": null,
+    "reference_types": {
+      "测量": 2782,
+      "持续时长": 601,
+      "起始时间": 316,
+      "发生时间": 3973,
+      "结束时间": 11
+    },
+    "precision": null,
+    "f1": null,
+    "note": "Unlabelled pairs are unknown. Candidate edge presence is not calibrated; full P/F1 unavailable."
+  },
+  "reference_status": [
+    "gpt_pseudo_label"
+  ]
+}

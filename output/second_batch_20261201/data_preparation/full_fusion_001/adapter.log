@@ -1,0 +1,36 @@
+
+Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 134/134 [00:00<00:00, 58594.32it/s]
+ModernBertModel LOAD REPORT from: E:\emr_structured_annotation\pretrained_models\mmbert_base
+Key               | Status     |  | 
+------------------+------------+--+-
+decoder.weight    | UNEXPECTED |  | 
+head.norm.weight  | UNEXPECTED |  | 
+decoder.bias      | UNEXPECTED |  | 
+head.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+features 0 1979
+features 160 1979
+features 320 1979
+features 480 1979
+features 640 1979
+features 800 1979
+features 960 1979
+features 1120 1979
+features 1280 1979
+features 1440 1979
+features 1600 1979
+features 1760 1979
+features 1920 1979
+features 0 357
+features 160 357
+features 320 357
+combined 12 0.3611493127285188
+fusion 7 0.5760992164588425
+features 0 327
+features 160 327
+features 320 327
+features 0 27
+completed fusion {'support': 327, 'accuracy': 0.7217125382262997, 'macro_f1': 0.42528305404378286, 'per_class': [{'label': '目标病例信号', 'support': 207, 'tp': 160, 'fp': 39, 'fn': 47, 'precision': 0.8040201005025126, 'recall': 0.7729468599033816, 'f1': 0.7881773399014779}, {'label': '待专业复核', 'support': 113, 'tp': 74, 'fp': 42, 'fn': 39, 'precision': 0.6379310344827587, 'recall': 0.6548672566371682, 'f1': 0.6462882096069869}, {'label': '非目标', 'support': 4, 'tp': 2, 'fp': 9, 'fn': 2, 'precision': 0.18181818181818182, 'recall': 0.5, 'f1': 0.26666666666666666}, {'label': '信息不足', 'support': 3, 'tp': 0, 'fp': 1, 'fn': 3, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0}], 'confusion': [{'reference': '目标病例信号', 'prediction': '待专业复核', 'count': 42}, {'reference': '待专业复核', 'prediction': '目标病例信号', 'count': 35}, {'reference': '待专业复核', 'prediction': '待专业复核', 'count': 74}, {'reference': '待专业复核', 'prediction': '非目标', 'count': 4}, {'reference': '目标病例信号', 'prediction': '目标病例信号', 'count': 160}, {'reference': '目标病例信号', 'prediction': '非目标', 'count': 4}, {'reference': '信息不足', 'prediction': '目标病例信号', 'count': 2}, {'reference': '目标病例信号', 'prediction': '信息不足', 'count': 1}, {'reference': '非目标', 'prediction': '非目标', 'count': 2}, {'reference': '非目标', 'prediction': '目标病例信号', 'count': 2}, {'reference': '信息不足', 'prediction': '非目标', 'count': 1}]}

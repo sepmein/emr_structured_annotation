@@ -1,0 +1,869 @@
+{
+  "stage": "training",
+  "run_id": "full_adapter_002",
+  "base": "E:\\emr_structured_annotation\\output\\schema_training_trial_20261011_v001\\training\\run_normalized_context_001_extractor_8192",
+  "data": "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\full_fusion_002",
+  "epochs": 15,
+  "seed": 42,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.02,
+  "device": "cuda",
+  "torch": "2.7.1+cu126",
+  "commit": "ea3b1278bfe0ef56239318cee78f116ce57da56c",
+  "dirty": " M emr_annotation/training_data/schema_multitask.py\n M modernbert_ml_backend/training/schema_experiment.py\n?? documentation/model_training/screened-case-adapter.md\n?? \"documentation/\\345\\233\\275\\345\\256\\266\\347\\226\\276\\346\\216\\247\\345\\261\\200\\347\\226\\276\\346\\216\\247\\351\\242\\206\\345\\237\\237\\342\\200\\234\\344\\272\\272\\345\\267\\245\\346\\231\\272\\350\\203\\275+\\342\\200\\235\\345\\267\\245\\344\\275\\234\\351\\242\\206\\345\\257\\274\\345\\260\\217\\347\\273\\204\\345\\212\\236\\345\\205\\254\\345\\256\\244\\345\\205\\263\\344\\272\\216\\345\\215\\260\\345\\217\\221\\343\\200\\212\\351\\246\\226\\346\\211\\271\\347\\226\\276\\346\\216\\247\\351\\242\\206\\345\\237\\237\\344\\272\\272\\345\\267\\245\\346\\231\\272\\350\\203\\275\\351\\253\\230\\350\\264\\250\\351\\207\\217\\346\\225\\260\\346\\215\\256\\351\\233\\206\\345\\210\\235\\346\\255\\245\\350\\257\\204\\344\\274\\260\\346\\226\\271\\346\\241\\210\\343\\200\\213\\347\\232\\204\\351\\200\\232\\347\\237\\245.pdf\"\n?? emr_annotation/training_data/gpt_predictions.py\n?? emr_annotation/training_data/merged_cases.py\n?? emr_annotation/training_data/screened_cases.py\n?? modernbert_ml_backend/modeling/case_adapter.py\n?? modernbert_ml_backend/train_gpt_predictions.py\n?? modernbert_ml_backend/train_screened_adapter.py\n?? modernbert_ml_backend/training/screened_adapter.py\n?? tests/test_gpt_predictions.py\n?? tests/test_merged_cases.py\n?? tests/test_screened_cases.py\n",
+  "inputs": {
+    "E:\\emr_structured_annotation\\output\\schema_training_trial_20261011_v001\\training\\run_normalized_context_001_extractor_8192\\best_weights.pt": "3d191ac8bfd9685fbd326dcbd6c212e1bcd6b0c9a921136c86911ec371a2acbb",
+    "E:\\emr_structured_annotation\\output\\schema_training_trial_20261011_v001\\training\\run_normalized_context_001_extractor_8192\\model_config.json": "db13e58031f04f8873c584a2b0919201d62a532391730082f5fb6d2a776cc24a",
+    "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training_data\\full_fusion_002\\audit.json": "9fec356fff17f5f286ebb162b5d8142b4959131738992156a732ae5cc1e50ee9",
+    "E:\\emr_structured_annotation\\modernbert_ml_backend\\training\\screened_adapter.py": "f9b0ef32fe172372d1a3d32335fd7d87ed817a5e83d576e0aa65b1226a877f33",
+    "E:\\emr_structured_annotation\\modernbert_ml_backend\\modeling\\case_adapter.py": "01d2248a9e7b13db6ac15d5fc7f21165bdad62ada2378caeb47554e422698d47",
+    "E:\\emr_structured_annotation\\modernbert_ml_backend\\training\\schema_experiment.py": "141053e4a7d7700f57173335aa217fa3c76aec051da1b56631ddaf8d4de16cef"
+  },
+  "selection": "Mean of separate human and GPT validation macro F1, earlier epoch on ties",
+  "reference": "October human decisions and December GPT labels, weak screening training only",
+  "validation": {
+    "fusion": {
+      "epoch": 7,
+      "metrics": {
+        "gpt": {
+          "support": 330,
+          "accuracy": 0.7757575757575758,
+          "macro_f1": 0.42968761040686254,
+          "per_class": [
+            {
+              "label": "目标病例信号",
+              "support": 213,
+              "tp": 174,
+              "fp": 25,
+              "fn": 39,
+              "precision": 0.8743718592964824,
+              "recall": 0.8169014084507042,
+              "f1": 0.8446601941747572
+            },
+            {
+              "label": "待专业复核",
+              "support": 108,
+              "tp": 81,
+              "fp": 40,
+              "fn": 27,
+              "precision": 0.6694214876033058,
+              "recall": 0.75,
+              "f1": 0.7074235807860262
+            },
+            {
+              "label": "非目标",
+              "support": 5,
+              "tp": 1,
+              "fp": 6,
+              "fn": 4,
+              "precision": 0.14285714285714285,
+              "recall": 0.2,
+              "f1": 0.16666666666666666
+            },
+            {
+              "label": "信息不足",
+              "support": 4,
+              "tp": 0,
+              "fp": 3,
+              "fn": 4,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          ],
+          "confusion": [
+            {
+              "reference": "目标病例信号",
+              "prediction": "目标病例信号",
+              "count": 174
+            },
+            {
+              "reference": "目标病例信号",
+              "prediction": "待专业复核",
+              "count": 36
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "待专业复核",
+              "count": 81
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "目标病例信号",
+              "count": 22
+            },
+            {
+              "reference": "信息不足",
+              "prediction": "待专业复核",
+              "count": 2
+            },
+            {
+              "reference": "目标病例信号",
+              "prediction": "非目标",
+              "count": 2
+            },
+            {
+              "reference": "非目标",
+              "prediction": "待专业复核",
+              "count": 2
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "信息不足",
+              "count": 2
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "非目标",
+              "count": 3
+            },
+            {
+              "reference": "非目标",
+              "prediction": "非目标",
+              "count": 1
+            },
+            {
+              "reference": "非目标",
+              "prediction": "目标病例信号",
+              "count": 2
+            },
+            {
+              "reference": "信息不足",
+              "prediction": "目标病例信号",
+              "count": 1
+            },
+            {
+              "reference": "目标病例信号",
+              "prediction": "信息不足",
+              "count": 1
+            },
+            {
+              "reference": "信息不足",
+              "prediction": "非目标",
+              "count": 1
+            }
+          ]
+        },
+        "human": {
+          "support": 27,
+          "accuracy": 0.8518518518518519,
+          "macro_f1": 0.7225108225108225,
+          "per_class": [
+            {
+              "label": "目标病例信号",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "待专业复核",
+              "support": 4,
+              "tp": 1,
+              "fp": 0,
+              "fn": 3,
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4
+            },
+            {
+              "label": "非目标",
+              "support": 16,
+              "tp": 16,
+              "fp": 3,
+              "fn": 0,
+              "precision": 0.8421052631578947,
+              "recall": 1.0,
+              "f1": 0.9142857142857143
+            },
+            {
+              "label": "信息不足",
+              "support": 5,
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          ],
+          "confusion": [
+            {
+              "reference": "非目标",
+              "prediction": "非目标",
+              "count": 16
+            },
+            {
+              "reference": "信息不足",
+              "prediction": "信息不足",
+              "count": 5
+            },
+            {
+              "reference": "目标病例信号",
+              "prediction": "目标病例信号",
+              "count": 1
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "信息不足",
+              "count": 1
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "待专业复核",
+              "count": 1
+            },
+            {
+              "reference": "待专业复核",
+              "prediction": "非目标",
+              "count": 2
+            },
+            {
+              "reference": "目标病例信号",
+              "prediction": "非目标",
+              "count": 1
+            }
+          ]
+        },
+        "macro_f1": 0.5760992164588425
+      },
+      "history": [
+        0.47993161753265456,
+        0.550540439420687,
+        0.5464642176268164,
+        0.5013028240075053,
+        0.5625641150488749,
+        0.5119530402118233,
+        0.5760992164588425,
+        0.5089571622339681,
+        0.4736247647973819,
+        0.4924303474936386,
+        0.4597076023391813,
+        0.5527663759459875,
+        0.521600904473523,
+        0.48468062173814386,
+        0.48535661686437515
+      ]
+    }
+  },
+  "limitation": "Frozen extractor previously trained on October training cases. Historical test sets.",
+  "gpt_only_combined_validation": {
+    "epoch": 12,
+    "metrics": {
+      "gpt": {
+        "support": 330,
+        "accuracy": 0.8,
+        "macro_f1": 0.467668995827408,
+        "per_class": [
+          {
+            "label": "目标病例信号",
+            "support": 213,
+            "tp": 177,
+            "fp": 22,
+            "fn": 36,
+            "precision": 0.8894472361809045,
+            "recall": 0.8309859154929577,
+            "f1": 0.8592233009708737
+          },
+          {
+            "label": "待专业复核",
+            "support": 108,
+            "tp": 86,
+            "fp": 43,
+            "fn": 22,
+            "precision": 0.6666666666666666,
+            "recall": 0.7962962962962963,
+            "f1": 0.7257383966244726
+          },
+          {
+            "label": "非目标",
+            "support": 5,
+            "tp": 1,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.5,
+            "recall": 0.2,
+            "f1": 0.2857142857142857
+          },
+          {
+            "label": "信息不足",
+            "support": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "confusion": [
+          {
+            "reference": "目标病例信号",
+            "prediction": "目标病例信号",
+            "count": 177
+          },
+          {
+            "reference": "目标病例信号",
+            "prediction": "待专业复核",
+            "count": 36
+          },
+          {
+            "reference": "待专业复核",
+            "prediction": "待专业复核",
+            "count": 86
+          },
+          {
+            "reference": "待专业复核",
+            "prediction": "目标病例信号",
+            "count": 21
+          },
+          {
+            "reference": "信息不足",
+            "prediction": "待专业复核",
+            "count": 3
+          },
+          {
+            "reference": "非目标",
+            "prediction": "待专业复核",
+            "count": 4
+          },
+          {
+            "reference": "非目标",
+            "prediction": "非目标",
+            "count": 1
+          },
+          {
+            "reference": "信息不足",
+            "prediction": "目标病例信号",
+            "count": 1
+          },
+          {
+            "reference": "待专业复核",
+            "prediction": "非目标",
+            "count": 1
+          }
+        ]
+      },
+      "human": {
+        "support": 27,
+        "accuracy": 0.25925925925925924,
+        "macro_f1": 0.25462962962962965,
+        "per_class": [
+          {
+            "label": "目标病例信号",
+            "support": 2,
+            "tp": 1,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5
+          },
+          {
+            "label": "待专业复核",
+            "support": 4,
+            "tp": 4,
+            "fp": 19,
+            "fn": 0,
+            "precision": 0.17391304347826086,
+            "recall": 1.0,
+            "f1": 0.2962962962962963
+          },
+          {
+            "label": "非目标",
+            "support": 16,
+            "tp": 2,
+            "fp": 0,
+            "fn": 14,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222
+          },
+          {
+            "label": "信息不足",
+            "support": 5,
+            "tp": 0,
+            "fp": 0,
+            "fn": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "confusion": [
+          {
+            "reference": "非目标",
+            "prediction": "待专业复核",
+            "count": 14
+          },
+          {
+            "reference": "信息不足",
+            "prediction": "目标病例信号",
+            "count": 1
+          },
+          {
+            "reference": "非目标",
+            "prediction": "非目标",
+            "count": 2
+          },
+          {
+            "reference": "信息不足",
+            "prediction": "待专业复核",
+            "count": 4
+          },
+          {
+            "reference": "目标病例信号",
+            "prediction": "目标病例信号",
+            "count": 1
+          },
+          {
+            "reference": "待专业复核",
+            "prediction": "待专业复核",
+            "count": 4
+          },
+          {
+            "reference": "目标病例信号",
+            "prediction": "待专业复核",
+            "count": 1
+          }
+        ]
+      },
+      "macro_f1": 0.3611493127285188
+    },
+    "history": [
+      0.25775696990538555,
+      0.28225721323011965,
+      0.28870212025875047,
+      0.33070340737401815,
+      0.2928335496392952,
+      0.29164337873415824,
+      0.27555361067639766,
+      0.3169999748951427,
+      0.29237074233487437,
+      0.28063158455771314,
+      0.2762782731946489,
+      0.3611493127285188,
+      0.2510851026449499,
+      0.2746641742382159,
+      0.2585286090720873
+    ]
+  },
+  "selected": "fusion",
+  "temperature": 1.0,
+  "reloaded": true,
+  "weights": {
+    "fusion": "2e01a63cbd239789355faf950a32b57426a217d4cf90a04c86f3d391ef6ddd3b"
+  },
+  "test": {
+    "support": 327,
+    "accuracy": 0.7217125382262997,
+    "macro_f1": 0.42528305404378286,
+    "per_class": [
+      {
+        "label": "目标病例信号",
+        "support": 207,
+        "tp": 160,
+        "fp": 39,
+        "fn": 47,
+        "precision": 0.8040201005025126,
+        "recall": 0.7729468599033816,
+        "f1": 0.7881773399014779
+      },
+      {
+        "label": "待专业复核",
+        "support": 113,
+        "tp": 74,
+        "fp": 42,
+        "fn": 39,
+        "precision": 0.6379310344827587,
+        "recall": 0.6548672566371682,
+        "f1": 0.6462882096069869
+      },
+      {
+        "label": "非目标",
+        "support": 4,
+        "tp": 2,
+        "fp": 9,
+        "fn": 2,
+        "precision": 0.18181818181818182,
+        "recall": 0.5,
+        "f1": 0.26666666666666666
+      },
+      {
+        "label": "信息不足",
+        "support": 3,
+        "tp": 0,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ],
+    "confusion": [
+      {
+        "reference": "目标病例信号",
+        "prediction": "待专业复核",
+        "count": 42
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "目标病例信号",
+        "count": 35
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "待专业复核",
+        "count": 74
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "非目标",
+        "count": 4
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "目标病例信号",
+        "count": 160
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "非目标",
+        "count": 4
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "目标病例信号",
+        "count": 2
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "信息不足",
+        "count": 1
+      },
+      {
+        "reference": "非目标",
+        "prediction": "非目标",
+        "count": 2
+      },
+      {
+        "reference": "非目标",
+        "prediction": "目标病例信号",
+        "count": 2
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "非目标",
+        "count": 1
+      }
+    ]
+  },
+  "test_nll": 0.6722558736801147,
+  "predictions_sha256": "d8625a68e10aa57f704675707366c0a128ac78833581e923cf49ee8fc3fde862",
+  "baseline": {
+    "path": "E:\\emr_structured_annotation\\output\\second_batch_20261201\\training\\adapter_002\\fusion.pt",
+    "sha256": "ee27abce3694feb3e38e18f58c6090ad9d09739c51477e357768a3d5af1482d9",
+    "test": {
+      "support": 327,
+      "accuracy": 0.746177370030581,
+      "macro_f1": 0.5081359649122807,
+      "per_class": [
+        {
+          "label": "目标病例信号",
+          "support": 207,
+          "tp": 163,
+          "fp": 30,
+          "fn": 44,
+          "precision": 0.844559585492228,
+          "recall": 0.7874396135265701,
+          "f1": 0.815
+        },
+        {
+          "label": "待专业复核",
+          "support": 113,
+          "tp": 78,
+          "fp": 37,
+          "fn": 35,
+          "precision": 0.6782608695652174,
+          "recall": 0.6902654867256637,
+          "f1": 0.6842105263157895
+        },
+        {
+          "label": "非目标",
+          "support": 4,
+          "tp": 2,
+          "fp": 14,
+          "fn": 2,
+          "precision": 0.125,
+          "recall": 0.5,
+          "f1": 0.2
+        },
+        {
+          "label": "信息不足",
+          "support": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333
+        }
+      ],
+      "confusion": [
+        {
+          "reference": "目标病例信号",
+          "prediction": "目标病例信号",
+          "count": 163
+        },
+        {
+          "reference": "待专业复核",
+          "prediction": "目标病例信号",
+          "count": 27
+        },
+        {
+          "reference": "待专业复核",
+          "prediction": "待专业复核",
+          "count": 78
+        },
+        {
+          "reference": "待专业复核",
+          "prediction": "非目标",
+          "count": 8
+        },
+        {
+          "reference": "目标病例信号",
+          "prediction": "非目标",
+          "count": 5
+        },
+        {
+          "reference": "目标病例信号",
+          "prediction": "待专业复核",
+          "count": 37
+        },
+        {
+          "reference": "目标病例信号",
+          "prediction": "信息不足",
+          "count": 2
+        },
+        {
+          "reference": "信息不足",
+          "prediction": "目标病例信号",
+          "count": 1
+        },
+        {
+          "reference": "信息不足",
+          "prediction": "信息不足",
+          "count": 1
+        },
+        {
+          "reference": "非目标",
+          "prediction": "非目标",
+          "count": 2
+        },
+        {
+          "reference": "非目标",
+          "prediction": "目标病例信号",
+          "count": 2
+        },
+        {
+          "reference": "信息不足",
+          "prediction": "非目标",
+          "count": 1
+        }
+      ]
+    },
+    "human_test": {
+      "support": 27,
+      "accuracy": 0.5185185185185185,
+      "macro_f1": 0.4511784511784511,
+      "per_class": [
+        {
+          "label": "目标病例信号",
+          "support": 4,
+          "tp": 3,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.6,
+          "recall": 0.75,
+          "f1": 0.6666666666666666
+        },
+        {
+          "label": "待专业复核",
+          "support": 4,
+          "tp": 3,
+          "fp": 4,
+          "fn": 1,
+          "precision": 0.42857142857142855,
+          "recall": 0.75,
+          "f1": 0.5454545454545454
+        },
+        {
+          "label": "非目标",
+          "support": 13,
+          "tp": 8,
+          "fp": 6,
+          "fn": 5,
+          "precision": 0.5714285714285714,
+          "recall": 0.6153846153846154,
+          "f1": 0.5925925925925926
+        },
+        {
+          "label": "信息不足",
+          "support": 6,
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "confusion": [
+        {
+          "reference": "非目标",
+          "prediction": "待专业复核",
+          "count": 3
+        },
+        {
+          "reference": "非目标",
+          "prediction": "非目标",
+          "count": 8
+        },
+        {
+          "reference": "目标病例信号",
+          "prediction": "目标病例信号",
+          "count": 3
+        },
+        {
+          "reference": "目标病例信号",
+          "prediction": "待专业复核",
+          "count": 1
+        },
+        {
+          "reference": "待专业复核",
+          "prediction": "非目标",
+          "count": 1
+        },
+        {
+          "reference": "非目标",
+          "prediction": "目标病例信号",
+          "count": 1
+        },
+        {
+          "reference": "待专业复核",
+          "prediction": "待专业复核",
+          "count": 3
+        },
+        {
+          "reference": "信息不足",
+          "prediction": "非目标",
+          "count": 5
+        },
+        {
+          "reference": "非目标",
+          "prediction": "信息不足",
+          "count": 1
+        },
+        {
+          "reference": "信息不足",
+          "prediction": "目标病例信号",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "human_test": {
+    "support": 27,
+    "accuracy": 0.7407407407407407,
+    "macro_f1": 0.7034632034632035,
+    "per_class": [
+      {
+        "label": "目标病例信号",
+        "support": 4,
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285714
+      },
+      {
+        "label": "待专业复核",
+        "support": 4,
+        "tp": 3,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.375,
+        "recall": 0.75,
+        "f1": 0.5
+      },
+      {
+        "label": "非目标",
+        "support": 13,
+        "tp": 10,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.9090909090909091,
+        "recall": 0.7692307692307693,
+        "f1": 0.8333333333333334
+      },
+      {
+        "label": "信息不足",
+        "support": 6,
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.8333333333333334,
+        "f1": 0.9090909090909091
+      }
+    ],
+    "confusion": [
+      {
+        "reference": "非目标",
+        "prediction": "待专业复核",
+        "count": 3
+      },
+      {
+        "reference": "非目标",
+        "prediction": "非目标",
+        "count": 10
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "待专业复核",
+        "count": 2
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "非目标",
+        "count": 1
+      },
+      {
+        "reference": "待专业复核",
+        "prediction": "待专业复核",
+        "count": 3
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "信息不足",
+        "count": 5
+      },
+      {
+        "reference": "信息不足",
+        "prediction": "目标病例信号",
+        "count": 1
+      },
+      {
+        "reference": "目标病例信号",
+        "prediction": "目标病例信号",
+        "count": 2
+      }
+    ]
+  },
+  "human_predictions_sha256": "51badbd9fde9544226a71582d2946df7dc6dd4b233084e21aa640b102ba5d090"
+}

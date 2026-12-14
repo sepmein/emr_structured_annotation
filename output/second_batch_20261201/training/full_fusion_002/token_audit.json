@@ -1,0 +1,22 @@
+{
+  "train": {
+    "documents": 1979,
+    "windows": 2142,
+    "refined_boundary_targets": 1650,
+    "positive_relation_window_targets": 33982,
+    "ner_supervised_windows": 1828,
+    "entities": 71733,
+    "entities_covered_by_any_window": 71731,
+    "unrepresentable_entities": 2
+  },
+  "validation": {
+    "documents": 330,
+    "windows": 372,
+    "refined_boundary_targets": 442,
+    "positive_relation_window_targets": 7692,
+    "ner_supervised_windows": 372,
+    "entities": 16198,
+    "entities_covered_by_any_window": 16198,
+    "unrepresentable_entities": 0
+  }
+}

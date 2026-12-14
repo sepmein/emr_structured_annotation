@@ -55,6 +55,10 @@ def prepare(input_dir, schema_path, output_dir, seed=42):
     out.mkdir(parents=True, exist_ok=False)
     schema = load_double_annotation_schema(schema_path)
     tasks, sources, lineage, blocked = integrate(Path(input_dir).glob('project-*.json'))
+    return prepare_views(tasks, sources, lineage, blocked, schema, schema_path, out, seed)
+
+
+def prepare_views(tasks, sources, lineage, blocked, schema, schema_path, out, seed, *, teacher=None):
     records, issues, excluded, support = [], [], Counter(), Counter()
     for task in tasks:
         patient = task['data'].get('patient_group_id') or task['data'].get('patient_id')
@@ -113,12 +117,28 @@ def prepare(input_dir, schema_path, output_dir, seed=42):
                             'case_decision': case, 'case_choices': {'case_decision': case} if case else {},
                             'ner_supervised': not bad_entities,
                             'relations_supervised': bool(relations), 'relations_supervision': 'positive_only',
-                            'reference_status': 'unadjudicated_annotation_view'})
+                            'reference_status': 'gpt_pseudo_label' if teacher else 'unadjudicated_annotation_view'})
     groups = schema['controls']
     for record in records:
         if record['case_decision'] is None:
             del record['case_decision']
-    splits, manifest = split_reference(records, groups, (0.7, 0.15, 0.15), seed)
+    ratios = (0.7, 0.15, 0.15)
+    if teacher:
+        if any(not r.get('case_decision') for r in records):
+            raise ValueError('Missing or invalid teacher case')
+        # Search only on label counts, before any model evaluation.
+        small = [dict(task_id=r['task_id'], patient_id=r['patient_id'], text=hashlib.sha256(
+            r['text'].encode()).hexdigest(), entities=[], case_decision=r['case_decision']) for r in records]
+        labels = Counter(r['case_decision'] for r in records)
+        for candidate in range(seed, seed + 500):
+            parts, _ = split_reference(small, groups, ratios, candidate)
+            if all(any(r['case_decision']==label for r in part) and abs(sum(r['case_decision']==label for r in part)-n*ratio) <= max(.99, n*.025)
+                   for part, ratio in zip(parts.values(), ratios) for label,n in labels.items()):
+                seed = candidate
+                break
+        else:
+            raise ValueError('No patient split with required class coverage')
+    splits, manifest = split_reference(records, groups, ratios, seed)
     write_json(out / 'reference.json', records)
     for name, rows in splits.items():
         write_json(out / (name + '.json'), rows)
@@ -141,5 +161,9 @@ def prepare(input_dir, schema_path, output_dir, seed=42):
                        'may yield a unique Schema-compatible entity pair; each projection preserves its original relation reference. '
                        'Relation supervision is positive-only; unobserved pairs are unknown. No medical adjudication.',
              'source_hashes_unchanged': all(sha256(s['path']) == s['sha256'] for s in sources)}
+    if teacher:
+        audit.update(teacher=teacher, split_seed=seed, case_counts={
+            k:dict(Counter(r['case_decision'] for r in v)) for k,v in splits.items()},
+            policy='GPT only, grouped by patient and exact text. Positive-only relations. No adjudication.')
     write_json(out / 'preparation_audit.json', audit)
     return audit
